@@ -252,3 +252,15 @@ five themes — all change.
   now counts every entry ("4 entries").
 
 Measured with a contrast-ratio probe over all five themes rather than by eye.
+
+## 3.1.0 — add button moved to the bottom centre
+
+It was in the header, which on a tall phone is a stretch for one-handed entry.
+It now sits raised and centred above the tab bar, between Insights and Bills, the
+way the sketch showed: 58px circle on the accent colour, dark glyph, a 6px ring
+of page colour so it reads as deliberate rather than floating loose.
+
+Verified: horizontally centred at 180px of a 360px viewport, above the bar rather
+than inside it, the top element where it sits, and the last transaction row still
+scrolls clear of it (last row bottom 639px, button top 701px) with no row text
+underneath.

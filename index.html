@@ -153,11 +153,17 @@
   .fab{position:fixed;right:20px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:25;width:60px;height:60px;border-radius:50%;background:var(--tint);color:var(--on-tint);display:grid;place-items:center;font-size:2rem;font-weight:300;line-height:1;box-shadow:var(--tintshadow);transition:transform .12s var(--spring)}
   .fab:active{transform:scale(.94)}
   @media (prefers-color-scheme: dark){ .fab{box-shadow:var(--tintshadow)} }
-  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:4px;position:fixed;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--nav);border-top:.5px solid var(--sep);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:4px;position:fixed;padding:10px 10px calc(8px + env(safe-area-inset-bottom));background:var(--nav);border-top:.5px solid var(--sep);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
   .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;border-radius:12px;color:var(--ink2);font-size:.65625rem;font-weight:600;letter-spacing:.01em}
   .tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .tab.on{color:var(--tint)}
   .tab{position:relative;z-index:1}
+  .addfab{position:absolute;left:50%;top:0;transform:translate(-50%,-52%);width:58px;height:58px;border-radius:50%;
+    background:var(--accent);border:0;display:grid;place-items:center;z-index:3;
+    box-shadow:0 8px 22px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 0 6px var(--bg);
+    transition:transform .12s var(--spring)}
+  .addfab:active{transform:translate(-50%,-52%) scale(.93)}
+  .addfab svg{width:26px;height:26px;fill:none;stroke:#0B1410;stroke-width:2.6;stroke-linecap:round}
   .tabpill{position:absolute;top:6px;bottom:calc(6px + env(safe-area-inset-bottom));left:0;width:50%;border-radius:14px;background:var(--fill);
     transition:transform .32s var(--spring),width .32s var(--spring);z-index:0;pointer-events:none}
   @media (prefers-reduced-motion: reduce){ .tabpill{transition:none} }
@@ -709,7 +715,6 @@
   <div class="nav-inner">
     <div class="nav-title"><span class="dot" id="syncDot"></span>MoneyWise</div>
     <div class="nav-actions">
-      <button class="icon-btn add" id="fab" aria-label="Add expense"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="icon-btn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></button>
       <button class="icon-btn" id="syncBtn" aria-label="Sync with Google Sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3"/></svg></button>
       <button class="icon-btn" id="menuBtn" aria-label="Settings and data">&#8943;</button>
@@ -829,6 +834,7 @@
 </div>
 
 <nav class="tabbar" role="tablist">
+  <button class="addfab" id="fab" aria-label="Add expense"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <i class="tabpill" id="tabPill" aria-hidden="true"></i>
   <button class="tab on" id="tabHome" role="tab" aria-selected="true">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.6 12 3.2l9 7.4"/><path d="M5.5 9.4V21h13V9.4"/></svg><span>Home</span>
@@ -1063,7 +1069,7 @@
 (function(){
   "use strict";
 
-  var APP_VERSION = "3.0.3", APP_BUILT = "18 Dec 2026";
+  var APP_VERSION = "3.1.0", APP_BUILT = "18 Dec 2026";
   var K_TX = "spend.v2.tx", K_Q = "spend.v2.queue", K_GAS = "spend.v2.gas", K_CFG = "spend.v2.cfg";
   var K_MIGRATED = "spend.v2.migrated";
   var OLD_TX = "spend_tracker_tx_v1", OLD_GAS = "spend_tracker_gas_url";
