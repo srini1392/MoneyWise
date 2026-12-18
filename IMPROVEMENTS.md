@@ -324,3 +324,13 @@ whatever you had already entered by hand.
 Verified with a fixture where a manual ₹340 and a statement ₹340 share a date, a
 second ₹340 sits on another day, one row matches by reference only, and one is
 genuinely new: the right two are imported and the right two skipped.
+
+## 3.4.1 — shareable
+
+- Manifest and both `theme-color` tags still carried `#F2F2F7` / `#000000` from
+  the first build, so installing flashed a light status bar against the dark app.
+  They now follow the current palette.
+- Added `LICENSE` (MIT) and rewrote `README.md` in open-source form: badges, the
+  four pages, setup for both optional backends, a "how it works" section covering
+  the sheet-as-backend and reference-first dedupe decisions, contributing notes,
+  and credits.

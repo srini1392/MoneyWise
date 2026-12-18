@@ -1,5 +1,5 @@
 /* Spending — offline shell. Bump CACHE when you change index.html. */
-var CACHE = "moneywise-v36";
+var CACHE = "moneywise-v37";
 
 var ASSETS = [
   "./",
