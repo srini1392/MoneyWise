@@ -1,5 +1,5 @@
 /* Spending — offline shell. Bump CACHE when you change index.html. */
-var CACHE = "moneywise-v20";
+var CACHE = "moneywise-v29";
 
 var ASSETS = [
   "./",
@@ -38,10 +38,14 @@ self.addEventListener("fetch", function (event) {
   // Google Apps Script / Sheets traffic must always hit the network.
   if (url.origin !== self.location.origin) return;
 
-  // Page loads go to the network first, so a new deploy is picked up,
-  // and fall back to the cached shell when offline.
+  // Page loads go to the network first, so a new deploy is picked up, and fall
+  // back to the cached shell when offline. "no-cache" revalidates against the
+  // server (a cheap 304 when nothing changed) instead of trusting the host's
+  // 5-minute max-age — otherwise a fresh deploy is invisible until it expires.
   if (req.mode === "navigate") {
-    event.respondWith(fetch(req).catch(function () { return caches.match("./index.html"); }));
+    event.respondWith(
+      fetch(req, { cache: "no-cache" }).catch(function () { return caches.match("./index.html"); })
+    );
     return;
   }
 
