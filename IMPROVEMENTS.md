@@ -282,3 +282,45 @@ text, which is fine on black and invisible on white — a darker `--accentink` n
 applies in light mode.
 
 Body contrast measured at 16.4:1 in every theme, light and dark.
+
+## 3.3.0 — four AI features
+
+1. **Sort out uncategorised.** Settings → AI assistant counts the merchants sitting
+   in Misc and offers to place them. Only the merchant strings are sent — no
+   amounts, no dates. You review each proposal and untick anything wrong.
+2. **AI writes your rules.** Applying the sort also adds a keyword rule per
+   merchant, so the same shop is categorised offline next time. The model is used
+   once; the rules do the work after that.
+3. **Read a whole statement.** Paste a card statement or a run of bank alerts and
+   get every transaction back for review, then import the ones you tick. Rows go
+   into the upload queue like any other.
+4. **Ask about your money.** The question goes to the model; the model returns a
+   *filter* (dates, categories, types), and the answer is computed on the phone
+   from your own data. The prompt carries no transactions, and the answer says so.
+
+Two bugs found while building: `aiReady()` was referenced but never defined, so
+every new button threw; and `closeOverlay` called `history.back()` even when the
+current history entry was not one of ours, which could navigate off the page —
+it now only steps back when the entry is ours.
+
+## 3.4.0 — statement import cleans itself
+
+The importer used to append everything, so re-importing a statement duplicated
+whatever you had already entered by hand.
+
+- **The bank's reference is captured.** Both AI paths now ask for the UPI RRN,
+  UTR or card transaction id when the text carries one, and store it on the row.
+- **Reference match is a certainty.** Same reference on an existing row means the
+  same transaction, whatever the date or wording says.
+- **Otherwise it is a suspicion, not a verdict.** Same amount to the paisa and a
+  date within three days flags the row as "Looks like one you already have —
+  Swiggy order, Today", unticked by default, with the matched row named so you
+  can judge. Merchant words only affect the wording of that note.
+- **Matching is one-to-one.** A statement row consumes at most one existing row,
+  so two ₹340 purchases on different days cannot both be swallowed by a single
+  manual entry.
+- The import reports what it did: "2 imported · 2 duplicates skipped".
+
+Verified with a fixture where a manual ₹340 and a statement ₹340 share a date, a
+second ₹340 sits on another day, one row matches by reference only, and one is
+genuinely new: the right two are imported and the right two skipped.

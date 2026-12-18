@@ -104,6 +104,20 @@
   .mode{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--sep);background:transparent;
     color:var(--ink2);font-size:.75rem;font-weight:650}
   .mode[aria-checked="true"]{background:var(--fill);color:var(--ink);border-color:transparent}
+  .proplist{max-height:44vh;overflow:auto;border-radius:14px;background:var(--fill2);margin:0 0 4px}
+  .prop{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--sep);width:100%;background:none;border:0;text-align:left}
+  .prop:last-child{border-bottom:0}
+  .prop .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--ink3);display:grid;place-items:center;flex:0 0 auto}
+  .prop[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent);color:#0B1410}
+  .prop .box svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .prop[aria-checked="true"] .box svg{opacity:1}
+  .prop .pm{flex:1;min-width:0}
+  .prop .pm b{display:block;font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prop .pm span{display:block;font-size:.72rem;color:var(--ink2);margin-top:1px}
+  .prop .dupn{color:var(--orange)!important;font-weight:600}
+  .prop .pc{font-size:.75rem;font-weight:700;color:var(--accentink);white-space:nowrap}
+  .askanswer{background:var(--fill2);border-radius:14px;padding:13px 14px;margin-top:12px;font-size:.875rem;line-height:1.5}
+  .askanswer b{font-size:1.25rem;display:block;margin:2px 0 6px;font-variant-numeric:tabular-nums}
   .themes{display:flex;gap:6px;padding:13px 10px;justify-content:space-between}
   .theme{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0}
   .theme i{width:44px;height:44px;max-width:100%;border-radius:14px;display:grid;place-items:center;position:relative;
@@ -453,6 +467,20 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
   .mode{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--sep);background:transparent;
     color:var(--ink2);font-size:.75rem;font-weight:650}
   .mode[aria-checked="true"]{background:var(--fill);color:var(--ink);border-color:transparent}
+  .proplist{max-height:44vh;overflow:auto;border-radius:14px;background:var(--fill2);margin:0 0 4px}
+  .prop{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--sep);width:100%;background:none;border:0;text-align:left}
+  .prop:last-child{border-bottom:0}
+  .prop .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--ink3);display:grid;place-items:center;flex:0 0 auto}
+  .prop[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent);color:#0B1410}
+  .prop .box svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .prop[aria-checked="true"] .box svg{opacity:1}
+  .prop .pm{flex:1;min-width:0}
+  .prop .pm b{display:block;font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prop .pm span{display:block;font-size:.72rem;color:var(--ink2);margin-top:1px}
+  .prop .dupn{color:var(--orange)!important;font-weight:600}
+  .prop .pc{font-size:.75rem;font-weight:700;color:var(--accentink);white-space:nowrap}
+  .askanswer{background:var(--fill2);border-radius:14px;padding:13px 14px;margin-top:12px;font-size:.875rem;line-height:1.5}
+  .askanswer b{font-size:1.25rem;display:block;margin:2px 0 6px;font-variant-numeric:tabular-nums}
   .themes{display:flex;gap:6px;padding:13px 10px;justify-content:space-between}
   .theme{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0}
   .theme i{width:44px;height:44px;max-width:100%;border-radius:14px;display:grid;place-items:center;position:relative;
@@ -547,6 +575,20 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
   .mode{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--sep);background:transparent;
     color:var(--ink2);font-size:.75rem;font-weight:650}
   .mode[aria-checked="true"]{background:var(--fill);color:var(--ink);border-color:transparent}
+  .proplist{max-height:44vh;overflow:auto;border-radius:14px;background:var(--fill2);margin:0 0 4px}
+  .prop{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--sep);width:100%;background:none;border:0;text-align:left}
+  .prop:last-child{border-bottom:0}
+  .prop .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--ink3);display:grid;place-items:center;flex:0 0 auto}
+  .prop[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent);color:#0B1410}
+  .prop .box svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .prop[aria-checked="true"] .box svg{opacity:1}
+  .prop .pm{flex:1;min-width:0}
+  .prop .pm b{display:block;font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prop .pm span{display:block;font-size:.72rem;color:var(--ink2);margin-top:1px}
+  .prop .dupn{color:var(--orange)!important;font-weight:600}
+  .prop .pc{font-size:.75rem;font-weight:700;color:var(--accentink);white-space:nowrap}
+  .askanswer{background:var(--fill2);border-radius:14px;padding:13px 14px;margin-top:12px;font-size:.875rem;line-height:1.5}
+  .askanswer b{font-size:1.25rem;display:block;margin:2px 0 6px;font-variant-numeric:tabular-nums}
   .themes{display:flex;gap:6px;padding:13px 10px;justify-content:space-between}
   .theme{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0}
   .theme i{width:44px;height:44px;max-width:100%;border-radius:14px;display:grid;place-items:center;position:relative;
@@ -624,6 +666,20 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
   .mode{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--sep);background:transparent;
     color:var(--ink2);font-size:.75rem;font-weight:650}
   .mode[aria-checked="true"]{background:var(--fill);color:var(--ink);border-color:transparent}
+  .proplist{max-height:44vh;overflow:auto;border-radius:14px;background:var(--fill2);margin:0 0 4px}
+  .prop{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--sep);width:100%;background:none;border:0;text-align:left}
+  .prop:last-child{border-bottom:0}
+  .prop .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--ink3);display:grid;place-items:center;flex:0 0 auto}
+  .prop[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent);color:#0B1410}
+  .prop .box svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .prop[aria-checked="true"] .box svg{opacity:1}
+  .prop .pm{flex:1;min-width:0}
+  .prop .pm b{display:block;font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prop .pm span{display:block;font-size:.72rem;color:var(--ink2);margin-top:1px}
+  .prop .dupn{color:var(--orange)!important;font-weight:600}
+  .prop .pc{font-size:.75rem;font-weight:700;color:var(--accentink);white-space:nowrap}
+  .askanswer{background:var(--fill2);border-radius:14px;padding:13px 14px;margin-top:12px;font-size:.875rem;line-height:1.5}
+  .askanswer b{font-size:1.25rem;display:block;margin:2px 0 6px;font-variant-numeric:tabular-nums}
   .themes{display:flex;gap:6px;padding:13px 10px;justify-content:space-between}
   .theme{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0}
   .theme i{width:44px;height:44px;max-width:100%;border-radius:14px;display:grid;place-items:center;position:relative;
@@ -985,8 +1041,31 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
     <textarea id="pasteText" rows="5" placeholder="Paste the bank or UPI message here&hellip;" aria-label="Message text"></textarea>
     <button class="btn primary" id="pasteRead" style="margin-top:12px">Read it</button>
     <button class="btn plain" id="pasteAi" hidden>Read it with AI</button>
+    <button class="btn plain" id="pasteStmt" hidden>Read a whole statement</button>
     <button class="btn plain" id="pasteClip">Paste from clipboard</button>
     <button class="btn plain" id="pasteCancel">Cancel</button>
+  </div>
+</div>
+
+<div class="scrim" id="propWrap" hidden style="z-index:50">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="propTitle">
+    <div class="grab"></div>
+    <h2 class="sheettitle" id="propTitle">Review</h2>
+    <p class="hint" id="propHint" style="margin:0 0 10px"></p>
+    <div id="propList" class="proplist"></div>
+    <button class="btn primary" id="propApply" style="margin-top:12px">Apply</button>
+    <button class="btn plain" id="propCancel">Cancel</button>
+  </div>
+</div>
+
+<div class="scrim" id="askWrap" hidden style="z-index:50">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <div class="grab"></div>
+    <h2 class="sheettitle" id="askTitle">Ask about your money</h2>
+    <textarea id="askText" rows="2" placeholder="How much did I spend on food last month?"></textarea>
+    <button class="btn primary" id="askGo" style="margin-top:12px">Ask</button>
+    <div id="askAnswer" class="askanswer" hidden></div>
+    <button class="btn plain" id="askCancel">Close</button>
   </div>
 </div>
 
@@ -1031,6 +1110,8 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
         <select id="fAiModel" aria-label="Gemini model"><option value="">Fetch models first</option></select>
       </div>
       <button class="row tappable" id="btnAiFetch"><span class="rmain"><span class="rtitle">Save key and fetch models</span><span class="rsub" id="aiFetchSub">Asks Google which models your key can use</span></span><span style="color:var(--ink2)">&#8250;</span></button>
+      <button class="row tappable" id="btnAiSort"><span class="rmain"><span class="rtitle">Sort out uncategorised</span><span class="rsub" id="aiSortSub">Sends merchant names only</span></span><span style="color:var(--ink2)">&#8250;</span></button>
+      <button class="row tappable" id="btnAiAsk"><span class="rmain"><span class="rtitle">Ask about your money</span><span class="rsub">The question leaves, your numbers stay</span></span><span style="color:var(--ink2)">&#8250;</span></button>
       <button class="row tappable" id="btnAiTest"><span class="rmain"><span class="rtitle">Test the assistant</span><span class="rsub" id="aiTestSub">Sends one short prompt</span></span><span style="color:var(--ink2)">&#8250;</span></button>
     </div>
     <p class="hint">The key stays on this phone. Anyone who can open this page on this device can read it, so use a key you can revoke. For a key that never reaches the browser, put it in the Apps Script and call Gemini from there instead.</p>
@@ -1105,7 +1186,7 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
 (function(){
   "use strict";
 
-  var APP_VERSION = "3.2.0", APP_BUILT = "18 Dec 2026";
+  var APP_VERSION = "3.4.0", APP_BUILT = "18 Dec 2026";
   var K_TX = "spend.v2.tx", K_Q = "spend.v2.queue", K_GAS = "spend.v2.gas", K_CFG = "spend.v2.cfg";
   var K_MIGRATED = "spend.v2.migrated";
   var OLD_TX = "spend_tracker_tx_v1", OLD_GAS = "spend_tracker_gas_url";
@@ -1351,17 +1432,21 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
   /* ---------- Gemini ---------- */
   var K_AIKEY = "mw.ai.key", K_AIMODEL = "mw.ai.model";
   var aiKey = "", aiModel = "";
+  function aiReady(){ return !!(aiKey && aiModel); }
   function loadAi(){
     try { aiKey = localStorage.getItem(K_AIKEY) || ""; aiModel = localStorage.getItem(K_AIMODEL) || ""; } catch (e) { aiKey = ""; aiModel = ""; }
     if ($("fAiKey")) $("fAiKey").value = aiKey;
     if ($("aiState")) $("aiState").textContent = (aiKey && aiModel) ? "On" : "Off";
     if ($("pasteAi")) $("pasteAi").hidden = !(aiKey && aiModel);
+    if ($("pasteStmt")) $("pasteStmt").hidden = !(aiKey && aiModel);
+    refreshSortRow();
   }
   function saveAi(k, m){
     aiKey = k || ""; aiModel = m || "";
     try { localStorage.setItem(K_AIKEY, aiKey); localStorage.setItem(K_AIMODEL, aiModel); } catch (e) {}
     if ($("aiState")) $("aiState").textContent = (aiKey && aiModel) ? "On" : "Off";
     if ($("pasteAi")) $("pasteAi").hidden = !(aiKey && aiModel);
+    if ($("pasteStmt")) $("pasteStmt").hidden = !(aiKey && aiModel);
   }
   function aiErr(j, status){
     return (j && j.error && j.error.message) ? j.error.message : ("Request failed (" + status + ")");
@@ -1401,7 +1486,8 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
   async function aiParse(text){
     var cats = catNames(false).join(", ");
     var prompt = "Extract one transaction from the message below. Reply with JSON only, no prose.\n" +
-      'Shape: {"date":"YYYY-MM-DD","amount":number,"category":string,"description":string,"paymentMode":string,"type":"expense"|"income"|"refund"}\n' +
+      'Shape: {"date":"YYYY-MM-DD","amount":number,"category":string,"description":string,"paymentMode":string,"type":"expense"|"income"|"refund","ref":string}\n' +
+      "ref is the bank's own reference for the payment when the text shows one (UPI RRN, UTR, card transaction id); otherwise null.\n" +
       "Rules: today is " + todayYmd() + ". Use a date in the past, never the future. " +
       "category must be one of: " + cats + ". paymentMode must be one of: " + MODES.join(", ") + ". " +
       "type is income when money came in, refund when a purchase was reversed, otherwise expense. " +
@@ -1561,6 +1647,237 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
     $("goalMonths").innerHTML = bars.map(function(b){
       return '<span>' + MONTHS[Number(b.k.slice(5,7))-1].slice(0,3) + '</span>';
     }).join("");
+  }
+
+
+  /* ---------- AI: categorise, statements, questions ---------- */
+  var proposals = [], propMode = "cat";
+
+  function normRef(v){
+    var t = String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    return t.length >= 6 ? t : "";
+  }
+  function tokens(v){
+    return String(v || "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ").split(/\s+/)
+      .filter(function(w){ return w.length >= 3; });
+  }
+  /* One-to-one match against what is already on the phone. A reference settles
+     it; without one, amount plus a nearby date is only a suspicion. */
+  function findDuplicate(cand, used){
+    var amt = round2(Number(cand.amount) || 0);
+    var ref = normRef(cand.ref);
+    var pool = tx.filter(function(t){ return !used[t.id]; });
+    if (ref) {
+      for (var i = 0; i < pool.length; i++) {
+        if (normRef(pool[i].ref) === ref) return { kind: "ref", tx: pool[i] };
+      }
+    }
+    var same = pool.filter(function(t){ return round2(Number(t.amount) || 0) === amt; });
+    if (!same.length) return null;
+    var ct = tokens(cand.description);
+    var best = null, bestScore = -1;
+    same.forEach(function(t){
+      var gap = Math.abs(daysBetween(t.date, cand.date));
+      if (gap > 3) return;
+      var tt = tokens(t.description);
+      var shared = ct.filter(function(w){ return tt.indexOf(w) >= 0; }).length;
+      var score = shared * 10 - gap;
+      if (score > bestScore) { bestScore = score; best = t; }
+    });
+    if (!best) return null;
+    var ct2 = tokens(cand.description), tt2 = tokens(best.description);
+    var overlap = ct2.some(function(w){ return tt2.indexOf(w) >= 0; });
+    return { kind: overlap ? "fuzzy" : "amount", tx: best };
+  }
+  function unknownRows(){
+    var seen = {}, out = [];
+    tx.forEach(function(t){
+      if (t.type === "income") return;
+      var c = String(t.category || "");
+      var known = catNames(false).some(function(n){ return n.toLowerCase() === c.toLowerCase(); });
+      if (known && c.toLowerCase() !== "misc") return;
+      var key = String(t.description || t.category || "").trim();
+      if (!key || seen[key.toLowerCase()]) return;
+      seen[key.toLowerCase()] = 1;
+      out.push(key);
+    });
+    return out;
+  }
+  function refreshSortRow(){
+    if (!$("aiSortSub")) return;
+    var n = aiReady() ? unknownRows().length : 0;
+    $("aiSortSub").textContent = aiReady()
+      ? (n ? n + " merchant" + (n === 1 ? "" : "s") + " to sort out" : "Nothing uncategorised")
+      : "Sends merchant names only";
+  }
+  function renderProposals(title, hint, list, mode){
+    proposals = list.map(function(p){ return Object.assign({ on: true }, p); });
+    propMode = mode;
+    $("propTitle").textContent = title;
+    $("propHint").textContent = hint;
+    $("propList").innerHTML = proposals.map(function(p, i){
+      var sub = p.sub || "";
+      var right = p.cat || (p.amount != null ? money(round2(p.amount)) : "");
+      return '<button class="prop" data-i="' + i + '" aria-checked="' + (p.on === false ? "false" : "true") + '">' +
+        '<span class="box"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span>' +
+        '<span class="pm"><b>' + esc(p.label || "") + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') +
+        (p.note ? '<span class="dupn">' + esc(p.note) + '</span>' : '') + '</span>' +
+        '<span class="pc">' + esc(right) + '</span></button>';
+    }).join("");
+    openOverlay("propWrap");
+  }
+  function applyProposals(){
+    var chosen = proposals.filter(function(p){ return p.on; });
+    if (!chosen.length) { closeOverlay("propWrap"); return; }
+    if (propMode === "cat") {
+      var byMerchant = {};
+      chosen.forEach(function(p){ byMerchant[String(p.label).toLowerCase()] = p.cat; });
+      var changed = 0;
+      tx.forEach(function(t){
+        var k = String(t.description || t.category || "").toLowerCase();
+        if (byMerchant[k] && t.category !== byMerchant[k]) { t.category = byMerchant[k]; changed++; }
+      });
+      chosen.forEach(function(p){
+        var word = String(p.label).toLowerCase().replace(/[^a-z0-9 ]/g, " ").trim().split(/\s+/)[0];
+        if (word && word.length > 2 && !(cfg.rules || []).some(function(r){ return String(r.k).toLowerCase() === word; })) {
+          cfg.rules.unshift({ k: word, c: p.cat });
+        }
+      });
+      saveCfg(); saveTx(); render();
+      toast(changed + " row" + (changed === 1 ? "" : "s") + " recategorised, rules added");
+    } else {
+      var added = 0, skipped = 0;
+      proposals.forEach(function(p){
+        if (!p.tx) return;
+        if (!p.on) { if (p.dupKind) skipped++; return; }
+        p.tx.id = uid();
+        tx.push(p.tx); queue.push({ action: "add", tx: p.tx }); added++;
+      });
+      saveTx(); saveQueue(); render(); autoSync();
+      toast(added + " imported" + (skipped ? " \u00b7 " + skipped + " duplicate" + (skipped === 1 ? "" : "s") + " skipped" : ""));
+    }
+    closeOverlay("propWrap");
+    closeMenu();
+    refreshSortRow();
+  }
+  async function aiSortOut(){
+    if (!aiReady()) { toast("Add a key and pick a model first"); return; }
+    var names = unknownRows().slice(0, 30);
+    if (!names.length) { toast("Nothing left to categorise"); return; }
+    $("aiSortSub").textContent = "Asking Google\u2026";
+    try {
+      var cats = catNames(false).join(", ");
+      var prompt = "Categorise these merchant descriptions from an Indian bank/UPI statement. " +
+        "Reply with JSON only: {\"map\":{\"<exact input string>\":\"<category>\"}}. " +
+        "Use only these categories: " + cats + ". Use Misc when genuinely unclear.\n\n" +
+        JSON.stringify(names);
+      var out = jsonFrom(await aiText(prompt));
+      var map = out.map || out;
+      var list = names.map(function(n){
+        var c = map[n];
+        return c && c !== "Misc" ? { label: n, cat: c } : null;
+      }).filter(Boolean);
+      if (!list.length) { toast("The model could not place any of them"); $("aiSortSub").textContent = names.length + " left"; return; }
+      renderProposals("Sort out " + list.length + " merchant" + (list.length === 1 ? "" : "s"),
+        "Only the merchant names were sent. Untick anything wrong.", list, "cat");
+      $("aiSortSub").textContent = unknownRows().length + " to sort out";
+    } catch (e) {
+      $("aiSortSub").textContent = "Failed: " + e.message;
+      toast("Could not categorise: " + e.message);
+    }
+  }
+  async function aiStatement(text){
+    var cats = catNames(false).join(", ");
+    var prompt = "Extract every transaction from the statement text below. Reply with JSON only: " +
+      '{"transactions":[{"date":"YYYY-MM-DD","amount":number,"type":"expense"|"income"|"refund",' +
+      '"category":string,"description":string,"paymentMode":string,"ref":string}]}. ' +
+      "ref is the bank's own reference for the payment when the text shows one (UPI RRN, UTR, card transaction id); otherwise null. " +
+      "Rules: today is " + todayYmd() + "; use the year from the text or the current year if absent; " +
+      "never invent dates in the future; category must be one of: " + cats + "; " +
+      "paymentMode one of: " + MODES.join(", ") + "; description is the merchant, short.\n\n" + text;
+    var out = jsonFrom(await aiText(prompt));
+    var list = (out.transactions || []).filter(function(t){
+      return t && isFinite(Number(t.amount)) && Number(t.amount) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || ""));
+    });
+    if (!list.length) throw new Error("No transactions found in that text");
+    var used = {};
+    return list.map(function(t){
+      var cand = { amount: Number(t.amount), date: t.date, description: t.description, ref: t.ref };
+      var dup = findDuplicate(cand, used);
+      if (dup) used[dup.tx.id] = true;
+      var base = dayLabel(t.date) + " \u00b7 " + (t.category || "Misc") +
+        (t.type === "income" ? " \u00b7 income" : t.type === "refund" ? " \u00b7 refund" : "");
+      var note = "";
+      if (dup) {
+        note = dup.kind === "ref"
+          ? "Already recorded \u2014 same bank reference"
+          : "Looks like one you already have \u2014 " + (dup.tx.description || dup.tx.category) + ", " + dayLabel(dup.tx.date);
+      }
+      return {
+        label: (t.description || t.category || "Transaction"),
+        sub: base,
+        note: note,
+        dupKind: dup ? dup.kind : "",
+        on: !dup,
+        amount: Number(t.amount),
+        tx: {
+          date: t.date,
+          type: (t.type === "income" || t.type === "refund") ? t.type : "expense",
+          category: catNames(false).indexOf(t.category) >= 0 ? t.category : "Misc",
+          description: String(t.description || "").slice(0, 80),
+          paymentMode: MODES.indexOf(t.paymentMode) >= 0 ? t.paymentMode : "UPI",
+          amount: round2(Number(t.amount)),
+          rowId: null,
+          ref: normRef(t.ref) || null
+        }
+      };
+    });
+  }
+  async function aiAsk(){
+    var q = ($("askText").value || "").trim();
+    if (!q) { $("askText").focus(); return; }
+    if (!aiReady()) { toast("Add a key and pick a model first"); return; }
+    $("askGo").textContent = "Asking\u2026"; $("askGo").disabled = true;
+    try {
+      var cats = catNames(false).join(", ");
+      var prompt = "Turn the question into a filter over personal transactions. Reply with JSON only: " +
+        '{"from":"YYYY-MM-DD","to":"YYYY-MM-DD","categories":[string],"types":["expense"|"income"|"refund"],"label":string}. ' +
+        "Today is " + todayYmd() + ". Use categories only from: " + cats + ". " +
+        "If the question names no category, use an empty array. If it names no dates, cover the current month.\n\nQuestion: " + q;
+      var f = jsonFrom(await aiText(prompt));
+      var from = /^\d{4}-\d{2}-\d{2}$/.test(f.from || "") ? f.from : month + "-01";
+      var to = /^\d{4}-\d{2}-\d{2}$/.test(f.to || "") ? f.to : todayYmd();
+      var catsWanted = (f.categories || []).map(function(c){ return String(c).toLowerCase(); });
+      var types = (f.types && f.types.length) ? f.types : ["expense", "refund"];
+      var hits = tx.filter(function(t){
+        if (t.date < from || t.date > to) return false;
+        if (types.indexOf(t.type || "expense") < 0) return false;
+        if (catsWanted.length && catsWanted.indexOf(String(t.category || "").toLowerCase()) < 0) return false;
+        return true;
+      });
+      var total = hits.reduce(function(a, t){
+        var v = Number(t.amount) || 0;
+        return a + (t.type === "refund" || t.type === "income" ? -v : v);
+      }, 0);
+      var byCat = {};
+      hits.forEach(function(t){ byCat[t.category] = (byCat[t.category] || 0) + (Number(t.amount) || 0); });
+      var top = Object.keys(byCat).sort(function(a, b){ return byCat[b] - byCat[a]; }).slice(0, 3)
+        .map(function(c){ return esc(c) + " " + money(round2(byCat[c])); }).join(" \u00b7 ");
+      var el = $("askAnswer");
+      el.hidden = false;
+      el.innerHTML = '<div>' + esc(f.label || q) + '</div>' +
+        '<b>' + money(round2(Math.abs(total))) + '</b>' +
+        '<div>' + hits.length + ' transaction' + (hits.length === 1 ? "" : "s") + ' \u00b7 ' +
+        dayLabel(from) + " \u2013 " + dayLabel(to) + '</div>' +
+        (top ? '<div style="margin-top:8px;color:var(--ink2)">' + top + '</div>' : "") +
+        '<div style="margin-top:10px;font-size:.72rem;color:var(--ink3)">Answered from this phone \u2014 only the question was sent.</div>';
+    } catch (e) {
+      var el2 = $("askAnswer");
+      el2.hidden = false;
+      el2.innerHTML = '<div style="color:var(--orange)">' + esc(e.message) + '</div>';
+    } finally {
+      $("askGo").textContent = "Ask"; $("askGo").disabled = false;
+    }
   }
 
   function payload(t){
@@ -2594,8 +2911,10 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
     var i = overlayStack.lastIndexOf(id);
     if (i >= 0) {
       overlayStack.splice(i, 1);
-      ignorePop++;
-      try { history.back(); } catch (e) { ignorePop--; }
+      if (history.state && history.state.ov) {
+        ignorePop++;
+        try { history.back(); } catch (e) { ignorePop--; }
+      }
     }
   }
   function openMenu(){
@@ -3419,6 +3738,37 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
       }
     };
     $("fAiModel").onchange = function(){ saveAi(($("fAiKey").value || "").trim(), this.value); };
+    $("btnAiSort").onclick = function(){ if (!aiReady()) { toast("Add a key and pick a model first"); return; } aiSortOut(); };
+    $("btnAiAsk").onclick = function(){
+      if (!aiReady()) { toast("Add a key and pick a model first"); return; }
+      $("askAnswer").hidden = true; $("askText").value = ""; openOverlay("askWrap");
+    };
+    $("askGo").onclick = aiAsk;
+    $("askCancel").onclick = function(){ closeOverlay("askWrap"); };
+    $("propList").addEventListener("click", function(e){
+      var b = e.target.closest(".prop"); if (!b) return;
+      var i = Number(b.getAttribute("data-i"));
+      proposals[i].on = !proposals[i].on;
+      b.setAttribute("aria-checked", proposals[i].on ? "true" : "false");
+    });
+    $("propApply").onclick = applyProposals;
+    $("propCancel").onclick = function(){ closeOverlay("propWrap"); };
+    $("pasteStmt").onclick = async function(){
+      var t = $("pasteText").value.trim();
+      if (!t) { $("pasteText").focus(); return; }
+      var btn = $("pasteStmt");
+      btn.textContent = "Reading\u2026"; btn.disabled = true;
+      try {
+        var list = await aiStatement(t);
+        closeOverlay("pasteWrap"); closeMenu();
+        renderProposals("Import " + list.length + " transaction" + (list.length === 1 ? "" : "s"),
+          "Read from your statement. Untick anything you don't want.", list, "stmt");
+      } catch (e) {
+        toast("Could not read that: " + e.message);
+      } finally {
+        btn.textContent = "Read a whole statement"; btn.disabled = false;
+      }
+    };
     $("btnAiTest").onclick = async function(){
       saveAi(($("fAiKey").value || "").trim(), $("fAiModel").value);
       $("aiTestSub").textContent = "Sending\u2026";
