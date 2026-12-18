@@ -1077,6 +1077,9 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
 
     <div class="sechead"><h2>Appearance</h2><span class="more" id="themeName">Forest</span></div>
     <div class="card">
+      <div class="row"><span class="k" style="flex:0 0 auto">Currency</span>
+        <select id="currencySel" aria-label="Currency"></select>
+      </div>
       <div class="moderow" id="modeRow" role="radiogroup" aria-label="Light or dark">
         <button class="mode" data-mode="auto" role="radio" aria-checked="true">Auto</button>
         <button class="mode" data-mode="light" role="radio" aria-checked="false">Light</button>
@@ -1186,7 +1189,7 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
 (function(){
   "use strict";
 
-  var APP_VERSION = "3.4.1", APP_BUILT = "18 Dec 2026";
+  var APP_VERSION = "3.5.0", APP_BUILT = "18 Dec 2026";
   var K_TX = "spend.v2.tx", K_Q = "spend.v2.queue", K_GAS = "spend.v2.gas", K_CFG = "spend.v2.cfg";
   var K_MIGRATED = "spend.v2.migrated";
   var OLD_TX = "spend_tracker_tx_v1", OLD_GAS = "spend_tracker_gas_url";
@@ -1215,7 +1218,7 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
 
   var tx = [], queue = [];
   var gasUrl = "";
-  var cfg = { cats: [], budgets: {}, budgetTotal: 0, savingsGoal: 0, theme: "forest", mode: "auto", lastCat: "", lastMode: "", renames: {}, rules: [], recurring: [], badgeSpace: null };
+  var cfg = { cats: [], budgets: {}, budgetTotal: 0, savingsGoal: 0, theme: "forest", mode: "auto", currency: "INR", lastCat: "", lastMode: "", renames: {}, rules: [], recurring: [], badgeSpace: null };
   var month = "", filter = "All", view = "home", activeCat = null;
   var search = "", editId = null, ctxId = null, pickerYear = 0, dayFilter = "", recEditId = null, catTouched = false, formType = "expense";
   var deferredPrompt = null, lastAction = null, undoTimer = null;
@@ -1239,11 +1242,32 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
     var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
     return DAYS[d.getDay()] + ", " + d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3);
   }
+  var CURRENCIES = [
+    { code: "INR", sym: "\u20B9", loc: "en-IN", name: "Indian rupee" },
+    { code: "USD", sym: "$", loc: "en-US", name: "US dollar" },
+    { code: "EUR", sym: "\u20AC", loc: "de-DE", name: "Euro" },
+    { code: "GBP", sym: "\u00A3", loc: "en-GB", name: "Pound sterling" },
+    { code: "AED", sym: "AED ", loc: "en-AE", name: "UAE dirham" },
+    { code: "SGD", sym: "S$", loc: "en-SG", name: "Singapore dollar" },
+    { code: "AUD", sym: "A$", loc: "en-AU", name: "Australian dollar" },
+    { code: "CAD", sym: "C$", loc: "en-CA", name: "Canadian dollar" },
+    { code: "JPY", sym: "\u00A5", loc: "ja-JP", name: "Japanese yen" }
+  ];
+  function curInfo(){
+    for (var i = 0; i < CURRENCIES.length; i++) if (CURRENCIES[i].code === cfg.currency) return CURRENCIES[i];
+    return CURRENCIES[0];
+  }
   function money(n){
     var neg = n < 0; n = Math.abs(n);
     var whole = Math.round(n) === n;
-    var s = new Intl.NumberFormat("en-IN", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(n);
-    return (neg ? "\u2212" : "") + "\u20B9" + s;
+    var c = curInfo();
+    var s;
+    try {
+      s = new Intl.NumberFormat(c.loc, { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+    } catch (e) {
+      s = new Intl.NumberFormat("en-US", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+    }
+    return (neg ? "\u2212" : "") + c.sym + s;
   }
   function round2(n){ return Math.round(n * 100) / 100; }
   function esc(s){
@@ -1323,6 +1347,7 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
         cfg.savingsGoal = Number(c.savingsGoal) || 0;
         cfg.theme = THEMES[c.theme] ? c.theme : "forest";
         cfg.mode = (c.mode === "light" || c.mode === "dark") ? c.mode : "auto";
+        cfg.currency = CURRENCIES.some(function(x){ return x.code === c.currency; }) ? c.currency : "INR";
         cfg.lastCat = c.lastCat || "";
         cfg.lastMode = c.lastMode || "";
         cfg.renames = c.renames || {};
@@ -2287,6 +2312,7 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
 
   /* ---------- render ---------- */
   function render(){
+    paintCurrencyGlyphs();
     $("monthLabel").innerHTML = esc(monthLabel(month)) + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     $("thisMonth").hidden = month === monthOf(todayYmd());
     renderHome();
@@ -2923,6 +2949,7 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
     loadAi();
     applyTheme(cfg.theme || "forest", false);
     applyMode(cfg.mode || "auto", false);
+    applyCurrency(cfg.currency || "INR", false);
     renderCatEditor(); renderBudEditor(); renderRuleEditor(); renderRecEditor();
     $("budgetTotal").value = Number(cfg.budgetTotal) > 0 ? cfg.budgetTotal : "";
     paintBadgeToggle();
@@ -3312,6 +3339,28 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
       meta.setAttribute("content", (cs.getPropertyValue("--hero-b") || "").trim() || "#0E3B2E");
     }
     if (save) { cfg.theme = t; saveCfg(); }
+  }
+  function paintCurrencyGlyphs(){
+    var sym = curInfo().sym.trim();
+    Array.prototype.forEach.call(document.querySelectorAll(".cur"), function(el){
+      if (el.textContent !== sym) el.textContent = sym;
+    });
+  }
+  function applyCurrency(code, save){
+    var known = CURRENCIES.some(function(c){ return c.code === code; });
+    cfg.currency = known ? code : "INR";
+    var c = curInfo();
+    paintCurrencyGlyphs();
+    var sel = $("currencySel");
+    if (sel) sel.value = cfg.currency;
+    /* the tab and iOS shortcut icons follow the currency; Android's installed
+       icon comes from the manifest and only changes on reinstall */
+    var tag = cfg.currency.toLowerCase();
+    var fav = document.querySelector('link[rel="icon"]');
+    if (fav) fav.setAttribute("href", "./favicon-" + tag + ".png");
+    var at = document.querySelector('link[rel="apple-touch-icon"]');
+    if (at) at.setAttribute("href", "./apple-touch-" + tag + ".png");
+    if (save) saveCfg();
   }
   function applyMode(mode, save){
     var m = (mode === "light" || mode === "dark") ? mode : "auto";
@@ -3782,6 +3831,10 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
       }
     };
     if ($("billsManage")) $("billsManage").onclick = function(){ openMenu(); setTimeout(function(){ var el = $("recEditor"); if (el) el.scrollIntoView({block:"center"}); }, 300); };
+    $("currencySel").innerHTML = CURRENCIES.map(function(c){
+      return '<option value="' + c.code + '">' + esc(c.sym.trim() + "  " + c.name) + "</option>";
+    }).join("");
+    $("currencySel").addEventListener("change", function(){ applyCurrency(this.value, true); render(); renderStats(); });
     $("modeRow").addEventListener("click", function(e){
       var b = e.target.closest(".mode");
       if (!b) return;
@@ -3875,6 +3928,7 @@ html[data-theme="mclaren"]:not([data-mode="dark"]){--bg:#FCF6EF;--card:#FFFFFF;-
     loadAi();
     applyTheme(cfg.theme || "forest", false);
     applyMode(cfg.mode || "auto", false);
+    applyCurrency(cfg.currency || "INR", false);
     applyLayout();
     var resizeTimer = null;
     window.addEventListener("resize", function(){
