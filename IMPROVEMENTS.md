@@ -264,3 +264,21 @@ Verified: horizontally centred at 180px of a 360px viewport, above the bar rathe
 than inside it, the top element where it sits, and the last transaction row still
 scrolls clear of it (last row bottom 639px, button top 701px) with no row text
 underneath.
+
+## 3.2.0 — light mode, following the system
+
+The app is no longer dark-only. Settings → Appearance gains **Auto / Light /
+Dark**; Auto follows `prefers-color-scheme`, so it turns light in daylight and
+dark at night without you touching anything.
+
+Light mode is the model you described: a near-white page carrying a faint tint of
+the chosen theme (blue reads cool, red warm, plum mauve), white cards, near-black
+text, and the hero keeping its saturated gradient so the palette still shows. Each
+of the five themes has its own light surface set.
+
+Two things had to be fixed for it to work: page text was pinned to dark-mode
+values (the wordmark went white-on-white), and the accent was used directly as
+text, which is fine on black and invisible on white — a darker `--accentink` now
+applies in light mode.
+
+Body contrast measured at 16.4:1 in every theme, light and dark.
