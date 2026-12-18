@@ -203,3 +203,52 @@ The add button moved into the header, so nothing floats over a row any more.
 Two bugs found while building: `nextDue` used `new Date(y, m, 1)` with a 1-based
 month, which pushed every bill a month out; and the bill rows used the mockup's
 class names rather than the app's, so they rendered unstyled.
+
+## 3.0.1 — the theme now covers the whole app
+
+The palette only recoloured the hero and the logo. Eighteen colours in the
+racing stylesheet were hard-coded olive (`rgba(215,255,79,…)`), and the section
+bar was pinned to a fixed red — so tabs, chips, icon buttons, the tab bar, the
+section markers and the budget fill stayed forest no matter which theme was
+chosen.
+
+Every one of those now derives from the theme: accent-tinted surfaces, borders
+and fills via `color-mix()`, and the section marker uses `--accent` instead of
+`--mw-red`. Neutral surfaces (page, cards, tab bar, buttons) take a 5–7% tint of
+the accent, so the whole screen reads as one colour rather than a coloured box
+on a green page.
+
+Category colours in the transaction list are deliberately left alone — they
+encode data, not chrome.
+
+## 3.0.2 — the base surfaces follow the theme too
+
+3.0.1 themed the accents but left the page and cards pinned to green-black
+(`--bg:#0B1712`, `--card:#12211A`), so every theme still sat on a forest-green
+page. Each theme now declares its own `--bg`, `--card` and `--card2`, and the nav
+and tab bar derive from `--bg` through `color-mix()`, so the whole surface shifts
+hue with the palette.
+
+Two more pinned values had to go: the sticky nav was `rgba(16,21,18,.96)` with
+`!important`, the desktop nav was a cream `rgba(246,243,234,.78)`, and the body
+painted a cream background with a green diagonal texture. All four now use theme
+tokens.
+
+Verified by reading the computed background of the page, cards and nav under all
+five themes — all change.
+
+## 3.0.3 — contrast fixes from review
+
+- **The "N shown" label used `--tint`** — the theme's dark fill colour — so it
+  measured 1.32:1 against the page in Plum and similar in Blue and Red. It is now
+  a neutral muted tone at 16.7:1 across all five themes.
+- **The add button's glyph used `--on-tint`.** That is near-black in Forest (fine
+  on a lime button) but near-white in the other four, which put white on a bright
+  accent. It is now always a dark glyph on the accent fill: 6.68:1 at worst.
+- **The pace pill was themed**, so in Red and Orange "15 days ahead of pace" read
+  as a warning. It now uses semantic colours — green for ahead, amber for behind
+  — regardless of theme.
+- **"4 shown" beside "3 expenses"** was accurate but confusing; the list header
+  now counts every entry ("4 entries").
+
+Measured with a contrast-ratio probe over all five themes rather than by eye.
